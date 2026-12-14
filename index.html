@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meet.Move.Thrive — move more, meet people, and build healthy habits together.">
+  <title>Meet.Move.Thrive | Move Better Together</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Meet Move Thrive home">
+      <span class="brand-mark">M<span>.</span></span>
+      <span>Meet<span class="brand-dot">.</span>Move<span class="brand-dot">.</span>Thrive<span class="brand-dot">.</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#activities">Activities</a>
+      <a href="#events">Events</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-cta" href="#join">Join the community</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A COMMUNITY THAT MOVES TOGETHER</p>
+        <h1>Meet people.<br><span>Move your body.</span><br>Thrive in life.</h1>
+        <p class="hero-copy">A welcoming space to discover activities, build healthy habits, and connect with people who make movement more meaningful.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#join">Become a member <span>↗</span></a>
+          <a class="text-link" href="#activities">Explore activities <span>→</span></a>
+        </div>
+        <div class="hero-note"><span class="note-icon">✳</span><span>Start where you are. Grow at your own pace.</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-photo" role="img" aria-label="People enjoying an outdoor group fitness activity"></div>
+        <div class="photo-tag"><span class="tag-dot"></span> Better together</div>
+        <div class="stat-card"><strong>01</strong><span>Small steps.<br>Big momentum.</span></div>
+        <div class="circle-stamp">MOVE<br>WITH<br>PURPOSE</div>
+      </div>
+    </section>
+
+    <section class="values section-wrap" id="about">
+      <div class="section-heading">
+        <p class="eyebrow">OUR APPROACH</p>
+        <h2>Well-being is better<br>when we <em>share it.</em></h2>
+      </div>
+      <div class="values-copy">
+        <p>Meet.Move.Thrive brings people together through movement, community, and everyday wellness. Whether you're trying something new or returning to an activity you love, there's room for you here.</p>
+        <a class="text-link dark-link" href="#join">Get to know the community <span>→</span></a>
+      </div>
+      <div class="value-grid">
+        <article class="value-card"><span class="value-number">01 / MEET</span><div class="value-icon">◎</div><h3>Find your people</h3><p>Build real connections with people who share your interests and encourage your progress.</p></article>
+        <article class="value-card"><span class="value-number">02 / MOVE</span><div class="value-icon">↗</div><h3>Make movement yours</h3><p>Explore activities at a pace that feels right, from walking and sports to group fitness.</p></article>
+        <article class="value-card"><span class="value-number">03 / THRIVE</span><div class="value-icon">✳</div><h3>Grow every day</h3><p>Celebrate consistency, confidence, and the small habits that support your well-being.</p></article>
+      </div>
+    </section>
+
+    <section class="activities-section" id="activities">
+      <div class="section-wrap">
+        <div class="section-topline"><p class="eyebrow">FIND YOUR NEXT THING</p><span class="topline-note">A little movement goes a long way.</span></div>
+        <div class="section-title-row"><h2>Move in a way<br>that <em>moves you.</em></h2><p>Try something new, bring a friend, or simply show up. The best activity is the one you enjoy.</p></div>
+        <div class="activity-grid">
+          <article class="activity-card activity-walk"><div class="activity-overlay"></div><div class="activity-info"><span>01 / OUTDOORS</span><h3>Walking & hiking</h3><p>Fresh air, good conversation, and a change of scenery.</p></div></article>
+          <article class="activity-card activity-sport"><div class="activity-overlay"></div><div class="activity-info"><span>02 / PLAY</span><h3>Sports & games</h3><p>Enjoy friendly games and learn new skills together.</p></div></article>
+          <article class="activity-card activity-fitness"><div class="activity-overlay"></div><div class="activity-info"><span>03 / ENERGY</span><h3>Group fitness</h3><p>Find motivation through shared movement and support.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="events-section section-wrap" id="events">
+      <div class="section-topline"><p class="eyebrow">COME JOIN US</p><span class="topline-note">Sample community activities — update with your real events.</span></div>
+      <div class="section-title-row"><h2>Make room for<br><em>something good.</em></h2><p>Explore these example meetups. Select an event to save your interest on this device.</p></div>
+      <div class="event-toolbar">
+        <div class="filter-group" role="group" aria-label="Filter events">
+          <button class="filter-button active" data-filter="all">All</button>
+          <button class="filter-button" data-filter="outdoors">Outdoors</button>
+          <button class="filter-button" data-filter="sports">Sports</button>
+          <button class="filter-button" data-filter="wellness">Wellness</button>
+        </div>
+        <span id="eventCount" class="event-count">3 activities</span>
+      </div>
+      <div class="event-grid" id="eventGrid">
+        <article class="event-card" data-category="outdoors">
+          <div class="event-date"><strong>01</strong><span>COMMUNITY WALK</span></div><div class="event-details"><p class="event-type">OUTDOORS · BEGINNER FRIENDLY</p><h3>Weekend reset walk</h3><p>A relaxed walk to connect, enjoy fresh air, and start the weekend with energy.</p><div class="event-meta"><span>◷ 45–60 minutes</span><span>⌖ Choose a local park</span></div><button class="save-event" data-event="Weekend reset walk">I'm interested <span>＋</span></button></div>
+        </article>
+        <article class="event-card" data-category="sports">
+          <div class="event-date date-blue"><strong>02</strong><span>FRIENDLY PLAY</span></div><div class="event-details"><p class="event-type">SPORTS · ALL LEVELS</p><h3>Community sports day</h3><p>Try friendly games, meet new teammates, and enjoy playing without pressure.</p><div class="event-meta"><span>◷ 60–90 minutes</span><span>⌖ Local recreation space</span></div><button class="save-event" data-event="Community sports day">I'm interested <span>＋</span></button></div>
+        </article>
+        <article class="event-card" data-category="wellness">
+          <div class="event-date date-green"><strong>03</strong><span>SLOW DOWN</span></div><div class="event-details"><p class="event-type">WELLNESS · ALL LEVELS</p><h3>Mindful movement</h3><p>A gentle session focused on stretching, breathing, and taking a moment for yourself.</p><div class="event-meta"><span>◷ 30–45 minutes</span><span>⌖ Indoor or outdoor space</span></div><button class="save-event" data-event="Mindful movement">I'm interested <span>＋</span></button></div>
+        </article>
+      </div>
+      <p class="saved-summary" id="savedSummary" aria-live="polite">No activities saved yet.</p>
+    </section>
+
+    <section class="join-section" id="join">
+      <div class="join-shape shape-one"></div><div class="join-shape shape-two"></div>
+      <div class="join-inner">
+        <p class="eyebrow light-eyebrow">YOUR COMMUNITY STARTS HERE</p>
+        <h2>Good things happen<br>when we <em>show up.</em></h2>
+        <p>Sign up for community updates and be part of what we're building.</p>
+        <form class="join-form" id="joinForm">
+          <label class="sr-only" for="joinName">Your name</label><input id="joinName" name="name" type="text" placeholder="Your name" required minlength="2">
+          <label class="sr-only" for="joinEmail">Email address</label><input id="joinEmail" name="email" type="email" placeholder="Email address" required>
+          <button class="button button-light" type="submit">Join the community <span>↗</span></button>
+        </form>
+        <p class="form-message" id="joinMessage" aria-live="polite"></p>
+        <small>Demo sign-up: your details are saved only in this browser, not sent to a server.</small>
+      </div>
+    </section>
+
+    <section class="contact-section section-wrap" id="contact">
+      <div class="contact-intro"><p class="eyebrow">SAY HELLO</p><h2>Let's make<br><em>something happen.</em></h2><p>Have an idea, question, or activity you'd like to suggest? Send a message.</p><a class="text-link dark-link" href="#home">Back to top ↑</a></div>
+      <form class="contact-form" id="contactForm">
+        <div class="form-row"><div class="field"><label for="contactName">Name</label><input id="contactName" name="name" placeholder="Your name" required minlength="2"></div><div class="field"><label for="contactEmail">Email</label><input id="contactEmail" name="email" type="email" placeholder="you@example.com" required></div></div>
+        <div class="field"><label for="contactSubject">What is this about?</label><select id="contactSubject" name="subject"><option>General question</option><option>Suggest an activity</option><option>Community partnership</option><option>Something else</option></select></div>
+        <div class="field"><label for="contactMessage">Message</label><textarea id="contactMessage" name="message" rows="5" placeholder="Tell us what's on your mind..." required minlength="10"></textarea></div>
+        <button class="button button-primary" type="submit">Prepare message <span>↗</span></button>
+        <p class="form-message dark-message" id="contactMessageStatus" aria-live="polite"></p>
+        <small>This demo opens your email app with a prepared message. Add your real email address in script.js before publishing.</small>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand footer-brand" href="#home"><span class="brand-mark">M<span>.</span></span><span>Meet<span class="brand-dot">.</span>Move<span class="brand-dot">.</span>Thrive<span class="brand-dot">.</span></span></a>
+    <p>Move together. Grow together.</p>
+    <span>© <span id="year"></span> Meet.Move.Thrive</span>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
