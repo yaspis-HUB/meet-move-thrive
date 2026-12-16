@@ -1,6 +1,17 @@
 // Meet.Move.Thrive — interactive features
 // Add your real contact email below before publishing.
-const CONTACT_EMAIL = "hello@example.com";
+// Supabase connection
+const SUPABASE_URL = 
+"https://dfjcymepyiyxiqaeocfe.supabase.co";
+const SUPABASE_ANON_KEY = 
+"sb_publishable_ituXaEwaiyJlaC_om9bcpg_ln1ZT4lM";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+const CONTACT_EMAIL = "meetmovethrive.community@gmail.com";
 
 const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
@@ -13,8 +24,8 @@ menuToggle.addEventListener("click", () => {
 mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
   mainNav.classList.remove("open");
   menuToggle.setAttribute("aria-expanded", "false");
-  menuToggle.textContent = "☰";
-}));
+  menuToggle.textContent = "☰";            
+}));     
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -69,27 +80,122 @@ document.querySelectorAll(".save-event").forEach(button => button.addEventListen
 }));
 renderSavedEvents();
 
-// Demo membership form — stores entries only in the current browser.
-document.getElementById("joinForm").addEventListener("submit", event => {
+// Real member registration using Supabase
+document.getElementById("joinForm").addEventListener("submit", async (event) => {
   event.preventDefault();
+
   const form = event.currentTarget;
   if (!form.reportValidity()) return;
-  const member = {
-    name: form.name.value.trim(),
-    email: form.email.value.trim(),
-    joinedAt: new Date().toISOString()
-  };
-  let members = [];
-  try { members = JSON.parse(localStorage.getItem("mmtMembers") || "[]"); } catch {}
-  if (members.some(item => item.email.toLowerCase() === member.email.toLowerCase())) {
-    document.getElementById("joinMessage").textContent = "That email is already on this device's demo member list.";
+
+  const name = form.querySelector('[name="name"]').value.trim();
+  const email = form.querySelector('[name="email"]').value.trim();
+  const password = form.querySelector('[name="password"]').value;
+
+  const message = document.getElementById("joinMessage");
+  const submitButton = form.querySelector('button[type="submit"]');
+
+  submitButton.disabled = true;
+  message.textContent = "Creating your account...";
+
+  try {
+    const { data, error } = await supabaseClient.auth.signUp({
+      email: email,
+      password: password,
+      options: {
+        data: {
+          full_name: name
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.session) {
+      message.textContent = "Welcome! Your account has been created.";
+    } else {
+      message.textContent =
+        "Registration received! Please check your email to confirm your account.";
+    }
+
+    form.reset();
+
+  } catch (error) {
+    message.textContent = error.message || "Registration failed. Please try again.";
+  } finally {
+    submitButton.disabled = false;
+  }
+});
+
+// Member sign-in using Supabase
+document.getElementById("loginForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const form = event.currentTarget;
+  if (!form.reportValidity()) return;
+
+  const email = form.querySelector('[name="email"]').value.trim();
+  const password = form.querySelector('[name="password"]').value;
+  const message = document.getElementById("loginMessage");
+  const button = form.querySelector('button[type="submit"]');
+
+  button.disabled = true;
+  message.textContent = "Signing in...";
+
+  try {
+    const { error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    message.textContent = "Welcome back! You are signed in.";
+    form.reset();
+
+  } catch (error) {
+    message.textContent = error.message || "Sign-in failed. Please try again.";
+  } finally {
+    button.disabled = false;
+  }
+});
+
+// Member sign-out
+const logoutButton = document.getElementById("logoutButton");
+
+logoutButton.addEventListener("click", async () => {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    showToast("Could not sign out. Please try again.");
     return;
   }
-  members.push(member);
-  localStorage.setItem("mmtMembers", JSON.stringify(members));
-  document.getElementById("joinMessage").textContent = `Thanks, ${member.name}! Your demo sign-up is saved on this device.`;
-  form.reset();
+
+  document.getElementById("loginMessage").textContent =
+    "You have signed out successfully.";
+
+  showToast("Signed out successfully.");
 });
+
+// Check the current member's login status
+async function updateLoginStatus() {
+  const { data: { session }, error } =
+    await supabaseClient.auth.getSession();
+
+  if (error) {
+    console.error("Could not check login status:", error.message);
+    return;
+  }
+
+  logoutButton.hidden = !session;
+}
+
+updateLoginStatus();
+
+// Listen for login and logout changes
+supabaseClient.auth.onAuthStateChange((_event, session) => {
+  logoutButton.hidden = !session;
+});
+
 
 // Contact form prepares an email in the visitor's email application.
 document.getElementById("contactForm").addEventListener("submit", event => {
