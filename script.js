@@ -98,15 +98,17 @@ document.getElementById("joinForm").addEventListener("submit", async (event) => 
   message.textContent = "Creating your account...";
 
   try {
-    const { data, error } = await supabaseClient.auth.signUp({
-      email: email,
-      password: password,
-      options: {
-        data: {
-          full_name: name
-        }
-      }
-    });
+    
+const { data, error } = await supabaseClient.auth.signUp({
+  email: email,
+  password: password,
+  options: {
+    emailRedirectTo: "https://yaspis-hub.github.io/meet-move-thrive/",
+    data: {
+      full_name: name
+    }
+  }
+});
 
     if (error) throw error;
 
