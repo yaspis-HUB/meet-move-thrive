@@ -128,6 +128,7 @@ const { data, error } = await supabaseClient.auth.signUp({
   }
 });
 
+
 // Member sign-in using Supabase
 document.getElementById("loginForm").addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -144,22 +145,50 @@ document.getElementById("loginForm").addEventListener("submit", async (event) =>
   message.textContent = "Signing in...";
 
   try {
-    const { error } = await supabaseClient.auth.signInWithPassword({
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
       email,
       password
     });
 
     if (error) throw error;
 
+    const user = data.user;
+
+    const { data: profile, error: profileError } = await supabaseClient
+      .from("profiles")
+      .select("full_name, email")
+      .eq("id", user.id)
+      .single();
+
+    if (profileError) throw profileError;
+
+    document.getElementById("memberName").textContent =
+      profile.full_name || "Member";
+
+    document.getElementById("profileName").textContent =
+      profile.full_name || "Not provided";
+
+    document.getElementById("profileEmail").textContent =
+      profile.email || user.email || "Not available";
+
+    document.getElementById("memberDashboard").hidden = false;
+
+    form.hidden = true;
+
+    document.getElementById("logoutButton").hidden = false;
+
     message.textContent = "Welcome back! You are signed in.";
+
     form.reset();
 
   } catch (error) {
-    message.textContent = error.message || "Sign-in failed. Please try again.";
+    message.textContent =
+      error.message || "Sign-in failed. Please try again.";
   } finally {
     button.disabled = false;
   }
 });
+
 
 // Member sign-out
 const logoutButton = document.getElementById("logoutButton");
