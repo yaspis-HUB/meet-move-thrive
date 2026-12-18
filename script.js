@@ -129,7 +129,8 @@ const { data, error } = await supabaseClient.auth.signUp({
 });
 
 
-// Member sign-in using Supabase
+
+ // Member sign-in using Supabase
 document.getElementById("loginForm").addEventListener("submit", async (event) => {
   event.preventDefault();
 
@@ -188,6 +189,7 @@ document.getElementById("loginForm").addEventListener("submit", async (event) =>
     button.disabled = false;
   }
 });
+
 
 
 // Member sign-out
