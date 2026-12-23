@@ -192,21 +192,43 @@ document.getElementById("loginForm").addEventListener("submit", async (event) =>
 
 
 
+
 // Member sign-out
 const logoutButton = document.getElementById("logoutButton");
 
 logoutButton.addEventListener("click", async () => {
-  const { error } = await supabaseClient.auth.signOut();
+  logoutButton.disabled = true;
 
-  if (error) {
+  try {
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) throw error;
+
+    // Hide the member dashboard
+    document.getElementById("memberDashboard").hidden = true;
+
+    // Show the login form again
+    document.getElementById("loginForm").hidden = false;
+
+    // Hide the sign-out button
+    logoutButton.hidden = true;
+
+    // Reset member information
+    document.getElementById("memberName").textContent = "Member";
+    document.getElementById("profileName").textContent = "";
+    document.getElementById("profileEmail").textContent = "";
+
+    // Show success message
+    document.getElementById("loginMessage").textContent =
+      "You have signed out successfully.";
+
+    showToast("Signed out successfully.");
+
+  } catch (error) {
     showToast("Could not sign out. Please try again.");
-    return;
+  } finally {
+    logoutButton.disabled = false;
   }
-
-  document.getElementById("loginMessage").textContent =
-    "You have signed out successfully.";
-
-  showToast("Signed out successfully.");
 });
 
 // Check the current member's login status
