@@ -246,10 +246,21 @@ async function updateLoginStatus() {
 
 updateLoginStatus();
 
+
 // Listen for login and logout changes
 supabaseClient.auth.onAuthStateChange((_event, session) => {
   logoutButton.hidden = !session;
+
+  if (!session) {
+    document.getElementById("memberDashboard").hidden = true;
+    document.getElementById("loginForm").hidden = false;
+
+    document.getElementById("memberName").textContent = "Member";
+    document.getElementById("profileName").textContent = "";
+    document.getElementById("profileEmail").textContent = "";
+  }
 });
+
 
 
 // Contact form prepares an email in the visitor's email application.
